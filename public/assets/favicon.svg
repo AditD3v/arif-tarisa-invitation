@@ -1,0 +1,45 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 64 64"
+>
+    <rect
+        width="64"
+        height="64"
+        rx="12"
+        fill="#691B24"
+    />
+
+    <rect
+        x="5"
+        y="5"
+        width="54"
+        height="54"
+        rx="9"
+        fill="none"
+        stroke="#E7CB8A"
+        stroke-width="1.2"
+    />
+
+    <path
+        d="M32 8 L37 13 L32 18 L27 13 Z"
+        fill="#E7CB8A"
+    />
+
+    <path
+        d="M32 46 L37 51 L32 56 L27 51 Z"
+        fill="#E7CB8A"
+    />
+
+    <text
+        x="32"
+        y="33"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        font-family="Georgia, serif"
+        font-size="22"
+        font-style="italic"
+        fill="#F6E4B7"
+    >
+        A&amp;T
+    </text>
+</svg>
