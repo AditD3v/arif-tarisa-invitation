@@ -492,11 +492,12 @@ export const wedding = {
         description:
             "Doa restu Anda merupakan hadiah terindah bagi kami. Namun, apabila Anda ingin memberikan tanda kasih, dapat melalui rekening berikut:",
 
-        address: "",
+        address:
+            "Toko Mas Haji Buyung, Jl Prof M Yamin No. 3 RT.13/RW.6. Kel Pasar Atas, Bangko, Merangin, Jambi 37311",
 
         recipient: "",
 
-        showAddress: false,
+        showAddress: true,
 
         defaultExpanded: false,
     },
