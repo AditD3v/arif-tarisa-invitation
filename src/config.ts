@@ -11,6 +11,7 @@ export type Section = {
     type:
         | "video"
         | "gallery"
+        | "streaming"
         | "gift"
         | "rsvp";
 
@@ -40,6 +41,7 @@ export type NavigationIcon =
     | "event"
     | "location"
     | "gallery"
+    | "streaming"
     | "gift"
     | "rsvp";
 
@@ -172,9 +174,7 @@ export const wedding = {
 
         position: {
             x: 50,
-
             y: 87,
-
             width: 90,
         },
     },
@@ -194,7 +194,7 @@ export const wedding = {
 
         volume: 0.7,
 
-        // Mulai dari 00:39 (39 detik).
+        // Mulai dari 00:39.
         startAt: 39,
 
         loop: true,
@@ -298,9 +298,7 @@ export const wedding = {
 
             overlayPosition: {
                 x: 50,
-
                 y: 88,
-
                 width: 65,
             },
         },
@@ -324,9 +322,7 @@ export const wedding = {
 
             overlayPosition: {
                 x: 50,
-
                 y: 81,
-
                 width: 48,
             },
         },
@@ -345,6 +341,20 @@ export const wedding = {
             video: "/assets/videos/IMG_08.mp4",
 
             aspectRatio: 9 / 16,
+        },
+
+        /* =====================================
+           LIVE STREAMING
+        ===================================== */
+
+        {
+            id: "streaming",
+
+            label: "Live Streaming",
+
+            type: "streaming",
+
+            background,
         },
 
         /* =====================================
@@ -401,6 +411,26 @@ export const wedding = {
     gallery: [] as string[],
 
     /* =====================================
+       LIVE STREAMING CONFIGURATION
+    ===================================== */
+
+    streaming: {
+        enabled: true,
+
+        title: "Live Streaming",
+
+        description:
+            "Bagi Bapak/Ibu/Saudara/i yang belum dapat hadir secara langsung, kami mengundang Anda untuk menyaksikan prosesi pernikahan kami melalui siaran langsung berikut.",
+
+        platform: "YouTube Live",
+
+        url:
+            "https://youtube.com/live/7apa2kgZU-Q?feature=share",
+
+        buttonText: "Tonton Live Streaming",
+    },
+
+    /* =====================================
        BOTTOM NAVIGATION
     ===================================== */
 
@@ -438,6 +468,14 @@ export const wedding = {
                 label: "Map",
 
                 icon: "location",
+            },
+
+            {
+                id: "streaming",
+
+                label: "Live",
+
+                icon: "streaming",
             },
 
             {
@@ -509,9 +547,8 @@ export const wedding = {
     rsvp: {
         enabled: true,
 
-        // Masukkan URL Google Apps Script
-        // khusus Arif & Tarisa.
-        apiUrl: "https://script.google.com/macros/s/AKfycbwRSb95OlRLNEpdoCPaX8jCAwRlbFpJo_rGJZTFgmXq9uQMAHIO4MREb1-Si6XVMdWm/exec",
+        apiUrl:
+            "https://script.google.com/macros/s/AKfycbwRSb95OlRLNEpdoCPaX8jCAwRlbFpJo_rGJZTFgmXq9uQMAHIO4MREb1-Si6XVMdWm/exec",
 
         title:
             "Konfirmasi Kehadiran dan Ucapan Doa",

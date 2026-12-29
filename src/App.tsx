@@ -9,6 +9,7 @@ import Opening from "./components/Opening";
 import MediaSection from "./components/MediaSection";
 import Countdown from "./components/Countdown";
 import Gallery from "./components/Gallery";
+import LiveStreaming from "./components/LiveStreaming";
 import WeddingGift from "./components/WeddingGift";
 import Rsvp from "./components/Rsvp";
 import BottomNavigation from "./components/BottomNavigation";
@@ -42,6 +43,12 @@ const activeSections =
     switch (section.type) {
       case "gallery":
         return wedding.gallery.length > 0;
+
+      case "streaming":
+        return (
+          wedding.streaming.enabled &&
+          Boolean(wedding.streaming.url.trim())
+        );
 
       case "gift":
         return (
@@ -163,6 +170,17 @@ export default function App() {
     });
 
     setOpened(true);
+  }
+
+  /* =====================================
+     WATCH LIVE STREAMING
+
+     Pause background music before opening
+     YouTube to prevent overlapping audio.
+  ===================================== */
+
+  function handleWatchStreaming() {
+    musicRef.current?.pause();
   }
 
   /* =====================================
@@ -351,10 +369,14 @@ export default function App() {
       className="wedding-app"
       style={themeStyle}
     >
+      {/* BACKGROUND MUSIC */}
+
       <MusicPlayer
         ref={musicRef}
         visible={opened}
       />
+
+      {/* OPENING INVITATION */}
 
       {!opened && (
         <Opening
@@ -363,6 +385,8 @@ export default function App() {
         />
       )}
 
+      {/* MAIN INVITATION */}
+
       {opened && (
         <main
           ref={mainRef}
@@ -370,6 +394,11 @@ export default function App() {
         >
           {activeSections.map((section) => {
             switch (section.type) {
+
+              /* =====================================
+                 VIDEO SECTION
+              ===================================== */
+
               case "video":
                 return (
                   <MediaSection
@@ -384,6 +413,10 @@ export default function App() {
                   />
                 );
 
+              /* =====================================
+                 PHOTO GALLERY
+              ===================================== */
+
               case "gallery":
                 return (
                   <Gallery
@@ -395,6 +428,28 @@ export default function App() {
                   />
                 );
 
+              /* =====================================
+                 LIVE STREAMING
+              ===================================== */
+
+              case "streaming":
+                return (
+                  <LiveStreaming
+                    key={section.id}
+                    id={section.id}
+                    background={
+                      section.background
+                    }
+                    onWatch={
+                      handleWatchStreaming
+                    }
+                  />
+                );
+
+              /* =====================================
+                 WEDDING GIFT
+              ===================================== */
+
               case "gift":
                 return (
                   <WeddingGift
@@ -405,6 +460,10 @@ export default function App() {
                     }
                   />
                 );
+
+              /* =====================================
+                 RSVP & WISHES
+              ===================================== */
 
               case "rsvp":
                 return (
@@ -424,6 +483,8 @@ export default function App() {
           })}
         </main>
       )}
+
+      {/* BOTTOM NAVIGATION */}
 
       {opened && hasNavigation && (
         <BottomNavigation

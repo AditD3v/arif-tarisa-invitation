@@ -4,19 +4,25 @@ import {
     CalendarDays,
     MapPin,
     Images,
+    Play,
     Gift,
     MessageCircle,
+    type LucideIcon,
 } from "lucide-react";
 
 import type {
     NavigationItem,
+    NavigationIcon,
 } from "../config";
 
 /* =====================================
    NAVIGATION ICONS
 ===================================== */
 
-const navigationIcons = {
+const navigationIcons: Record<
+    NavigationIcon,
+    LucideIcon
+> = {
     home: MailOpen,
 
     couple: Heart,
@@ -26,6 +32,8 @@ const navigationIcons = {
     location: MapPin,
 
     gallery: Images,
+
+    streaming: Play,
 
     gift: Gift,
 
@@ -53,6 +61,7 @@ export default function BottomNavigation({
     active,
     onNavigate,
 }: BottomNavigationProps) {
+
     if (items.length === 0) {
         return null;
     }
@@ -63,8 +72,14 @@ export default function BottomNavigation({
             aria-label="Navigasi undangan"
         >
             {items.map((item) => {
+
+                /* =====================================
+                   GET ICON WITH FALLBACK
+                ===================================== */
+
                 const Icon =
-                    navigationIcons[item.icon];
+                    navigationIcons[item.icon] ??
+                    MailOpen;
 
                 const isActive =
                     active === item.id;
@@ -84,16 +99,21 @@ export default function BottomNavigation({
                                 ? "location"
                                 : undefined
                         }
+                        aria-label={item.label}
                         onClick={() => {
                             onNavigate(item.id);
                         }}
                     >
+                        {/* NAVIGATION ICON */}
+
                         <span className="nav-icon">
                             <Icon
                                 size={18}
                                 strokeWidth={1.6}
                             />
                         </span>
+
+                        {/* NAVIGATION LABEL */}
 
                         <span className="nav-label">
                             {item.label}
